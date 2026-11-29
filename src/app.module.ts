@@ -10,10 +10,12 @@ import { SessionsModule } from './modules/sessions/sessions.module.js';
 import { ResourcesModule } from './modules/resources/resources.module.js';
 import { ReservationModule } from './modules/reservations/reservation.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot(),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

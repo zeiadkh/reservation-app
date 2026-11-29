@@ -106,3 +106,9 @@ ReservationSchema.index({
   status: 1,
   startAt: 1,
 });
+
+// to help cron job fetching
+ReservationSchema.index({
+  status: 1,
+  expiresAt: 1,
+});

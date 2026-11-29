@@ -26,6 +26,7 @@ import { UpdateReservationDto } from './dto/update-reservation.dto.js';
 
 import { CheckAvailabilityDto } from './dto/check-availability.dto.js';
 import { UserRole } from '../users/schemas/user.shema.js';
+import { Cron, CronExpression } from '@nestjs/schedule';
 
 const PENDING_RESERVATION_LEASE_MS = 10 * 60 * 1000;
 
@@ -628,6 +629,33 @@ export class ReservationsService {
       });
     } finally {
       await session.endSession();
+    }
+  }
+
+  async expirePendingReservations(): Promise<number> {
+    const now = new Date();
+
+    const result = await this.reservationModel.updateMany(
+      {
+        status: ReservationStatus.PENDING,
+        expiresAt: { $lte: now },
+      },
+      {
+        $set: {
+          status: ReservationStatus.EXPIRED,
+        },
+      },
+    );
+
+    return result.modifiedCount;
+  }
+
+  @Cron(CronExpression.EVERY_MINUTE)
+  async handleExpiredReservations() {
+    const expiredCount = await this.expirePendingReservations();
+
+    if (expiredCount > 0) {
+      console.log(`Expired ${expiredCount} reservations`);
     }
   }
 }
