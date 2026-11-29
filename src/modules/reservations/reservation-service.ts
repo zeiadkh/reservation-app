@@ -5,7 +5,7 @@ import {
   NotFoundException,
   ConflictException,
 } from '@nestjs/common';
-
+import { paginate } from '../../helper/pagination.js';
 import { InjectModel, InjectConnection } from '@nestjs/mongoose';
 import type { Model, QueryFilter, ClientSession, Connection } from 'mongoose';
 import { Types } from 'mongoose';
@@ -345,7 +345,13 @@ export class ReservationsService {
   async getAllReservations(query: ReservationQueryDto) {
     const filter = this.buildReservationFilter(query);
 
-    return this.reservationModel.find(filter).sort({ createdAt: -1 });
+     return paginate({
+    model: this.reservationModel,
+    filter,
+    page: query.page,
+    limit: query.limit,
+    sort: { createdAt: -1, _id: -1 },
+  });
   }
 
   async updateReservation(

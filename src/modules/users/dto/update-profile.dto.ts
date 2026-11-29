@@ -6,8 +6,8 @@ import {
   MaxLength,
 } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
-
-export class UpdateProfileDto {
+import { PaginationQueryDto } from '../../../helper/pagination.dto.js';
+export class UpdateProfileDto extends PaginationQueryDto {
   @IsOptional()
   @IsString()
   @IsNotEmpty()

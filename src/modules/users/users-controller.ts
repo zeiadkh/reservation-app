@@ -5,6 +5,7 @@ import {
   Get,
   Param,
   Patch,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -31,6 +32,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decrotaors/roles.decorator.js';
 import { UserRole } from './schemas/user.shema.js';
+import { PaginationQueryDto } from '../../helper/pagination.dto.js';
 
 @ApiTags('Users')
 @ApiBearerAuth()
@@ -68,8 +70,8 @@ export class UsersController {
   @ApiOkResponse({ description: 'Users retrieved successfully' })
   @ApiUnauthorizedResponse({ description: 'Missing or invalid access token' })
   @ApiForbiddenResponse({ description: 'Admin role required' })
-  findAll() {
-    return this.usersService.findAll();
+  findAll(@Query() query: PaginationQueryDto) {
+    return this.usersService.findAll(query);
   }
 
   @Get(':id')

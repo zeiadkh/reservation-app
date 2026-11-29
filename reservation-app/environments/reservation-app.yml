@@ -7,7 +7,7 @@ variables:
     value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjA4M2NjMGFkNjQ2MTc1ZDUyNTAwNWYiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTU3MDcyMDMsImV4cCI6MTc5NTcwODEwM30.FxSID8JQDIlS-_Uao6cT3zcLzvgeRTpQDG4YjdRt8vc
     description: ""
   - name: adminToken
-    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjA2ZTU5MWYxY2JiMjUxM2Q3YjE2ZTkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTU3MDczMTksImV4cCI6MTc5NTcwODIxOX0.OlbK6mTWoifpuzD_V0GmlY3MH1swl2FM3E1N2H1uCAk
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjA2ZTU5MWYxY2JiMjUxM2Q3YjE2ZTkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTU5NjExMjYsImV4cCI6MTc5NTk2MjAyNn0.OSuwE391DegPYX7XowoRX7WRY7OPmSHK1wdwxNG6lUE
     description: ""
   - name: customerId
     value: 6b06b1704fd4dc77aa4f766c
@@ -29,4 +29,3 @@ variables:
     description: ""
   - secret: true
     name: token
-    description: ""

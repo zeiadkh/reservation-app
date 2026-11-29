@@ -10,8 +10,9 @@ import {
 } from '@nestjs/swagger';
 
 import { ResourceType } from '../schemas/resource.schema.js';
+import { PaginationQueryDto } from '../../../helper/pagination.dto.js';
 
-export class ResourceQueryDto {
+export class ResourceQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({
     enum: ResourceType,
     example: Object.values(ResourceType)[0],

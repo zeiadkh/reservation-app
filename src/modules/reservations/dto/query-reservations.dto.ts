@@ -4,12 +4,12 @@ import {
   IsOptional,
   Matches
 } from 'class-validator';
-
+import { PaginationQueryDto } from '../../../helper/pagination.dto.js';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
 import { ReservationStatus } from '../schemas/reservation.schema.js';
 
-export class ReservationQueryDto {
+export class ReservationQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({
     enum: ReservationStatus,
     example: ReservationStatus.CONFIRMED,

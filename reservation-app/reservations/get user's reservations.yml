@@ -5,10 +5,17 @@ info:
 
 http:
   method: GET
-  url: "{{url}}/reservations/me"
+  url: "{{url}}/reservations/?page=1&limit=10"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: limit
+      value: "10"
+      type: query
   auth:
     type: bearer
-    token: "{{customerToken}}"
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

@@ -4,7 +4,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-
+import { PaginationQueryDto } from '../../helper/pagination.dto.js';
+import { paginate } from '../../helper/pagination.js';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 
@@ -64,9 +65,14 @@ export class UsersService {
     }
   }
 
-  async findAll() {
-    return this.userModel.find().sort({ createdAt: -1 });
-  }
+ async findAll(query: PaginationQueryDto) {
+  return paginate({
+    model: this.userModel,
+    page: query.page,
+    limit: query.limit,
+    sort: { createdAt: -1, _id: -1 },
+  });
+}
 
   async findOne(userId: string) {
     const user = await this.userModel.findById(userId);

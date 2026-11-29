@@ -3,7 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-
+import { paginate } from '../../helper/pagination.js';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 
@@ -57,7 +57,7 @@ export class ResourcesService {
     return this.resourceModel.create(dto);
   }
 
- async findAll(query: ResourceQueryDto, role: UserRole) {
+async findAll(query: ResourceQueryDto, role: UserRole) {
   const filter: Record<string, unknown> = {
     deletedAt: null,
   };
@@ -84,7 +84,13 @@ export class ResourcesService {
     ];
   }
 
-  return this.resourceModel.find(filter).sort({ createdAt: -1 });
+  return paginate({
+    model: this.resourceModel,
+    filter,
+    page: query.page,
+    limit: query.limit,
+    sort: { createdAt: -1, _id: -1 },
+  });
 }
 
   async findOne(id: string, role: UserRole) {
