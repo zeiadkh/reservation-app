@@ -4,6 +4,7 @@ import {
   IsMongoId,
   IsOptional,
   Min,
+  Matches
 } from 'class-validator';
 
 import { ApiPropertyOptional } from '@nestjs/swagger';
@@ -23,6 +24,7 @@ export class UpdateReservationDto {
   })
   @IsOptional()
   @IsDateString()
+  @Matches(/(Z|[+-]\d{2}:\d{2})$/)
   startAt?: string;
 
   @ApiPropertyOptional({
@@ -31,6 +33,7 @@ export class UpdateReservationDto {
   })
   @IsOptional()
   @IsDateString()
+  @Matches(/(Z|[+-]\d{2}:\d{2})$/)
   endAt?: string;
 
   @ApiPropertyOptional({

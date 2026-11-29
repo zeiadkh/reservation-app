@@ -71,9 +71,8 @@ export class ReservationsService {
           },
           { session },
         );
-
         if (lockResult.matchedCount === 0) {
-          throw new NotFoundException('Resource not found');
+          throw new NotFoundException('Resource not found or inactive');
         }
 
         const resource = await this.resourceModel
@@ -148,10 +147,6 @@ export class ReservationsService {
     ];
 
     return days[date.getDay()];
-  }
-
-  private getTimeInMinutes(date: Date): number {
-    return date.getHours() * 60 + date.getMinutes();
   }
 
   private validateOperatingHours(
@@ -315,18 +310,18 @@ export class ReservationsService {
     return filter;
   }
 
- async getMyReservations(userId: string, query: ReservationQueryDto) {
-  const filter = this.buildReservationFilter(query);
+  async getMyReservations(userId: string, query: ReservationQueryDto) {
+    const filter = this.buildReservationFilter(query);
 
-  const reservations = await this.reservationModel
-    .find({
-      ...filter,
-      userId: new Types.ObjectId(userId),
-    })
-    .sort({ createdAt: -1 });
+    const reservations = await this.reservationModel
+      .find({
+        ...filter,
+        userId: new Types.ObjectId(userId),
+      })
+      .sort({ createdAt: -1 });
 
-  return reservations;
-}
+    return reservations;
+  }
 
   async getReservationById(reservationId: string, userId?: string) {
     const filter: QueryFilter<Reservation> = {
@@ -370,7 +365,9 @@ export class ReservationsService {
         const reservation = await this.reservationModel
           .findOne({
             _id: reservationId,
-            ...(role === UserRole.CUSTOMER ? { userId: new Types.ObjectId(userId) } : {}),
+            ...(role === UserRole.CUSTOMER
+              ? { userId: new Types.ObjectId(userId) }
+              : {}),
           })
           .session(session);
 

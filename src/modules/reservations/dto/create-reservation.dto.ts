@@ -3,6 +3,7 @@ import {
   IsInt,
   IsMongoId,
   Min,
+  Matches
 } from 'class-validator';
 
 import { ApiProperty } from '@nestjs/swagger';
@@ -20,6 +21,7 @@ export class CreateReservationDto {
     description: 'Reservation start date and time in ISO 8601 format.',
   })
   @IsDateString()
+  @Matches(/(Z|[+-]\d{2}:\d{2})$/)
   startAt: string;
 
   @ApiProperty({
@@ -27,6 +29,7 @@ export class CreateReservationDto {
     description: 'Reservation end date and time in ISO 8601 format.',
   })
   @IsDateString()
+  @Matches(/(Z|[+-]\d{2}:\d{2})$/)
   endAt: string;
 
   @ApiProperty({

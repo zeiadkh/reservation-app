@@ -2,6 +2,7 @@ import {
   IsDateString,
   IsEnum,
   IsOptional,
+  Matches
 } from 'class-validator';
 
 import { ApiPropertyOptional } from '@nestjs/swagger';
@@ -24,6 +25,7 @@ export class ReservationQueryDto {
   })
   @IsOptional()
   @IsDateString()
+  @Matches(/(Z|[+-]\d{2}:\d{2})$/)
   from?: string;
 
   @ApiPropertyOptional({
@@ -32,5 +34,6 @@ export class ReservationQueryDto {
   })
   @IsOptional()
   @IsDateString()
+  @Matches(/(Z|[+-]\d{2}:\d{2})$/)
   to?: string;
 }
