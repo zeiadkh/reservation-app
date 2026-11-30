@@ -114,6 +114,7 @@ export class AuthService {
     const refreshToken = await this.jwtService.signAsync(payload, {
       secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
       expiresIn: '7d',
+      algorithm: 'HS256',
     });
 
     session.refreshTokenHash = await bcrypt.hash(refreshToken, 12);
@@ -132,6 +133,7 @@ export class AuthService {
     try {
       payload = await this.jwtService.verifyAsync<TokenPayload>(refreshToken, {
         secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+        algorithms: ['HS256']
       });
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
@@ -177,6 +179,7 @@ export class AuthService {
       {
         secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
         expiresIn: '7d',
+        algorithm: 'HS256'
       },
     );
 
@@ -214,6 +217,7 @@ export class AuthService {
     try {
       payload = await this.jwtService.verifyAsync<TokenPayload>(refreshToken, {
         secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+        algorithms: ['HS256']
       });
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
