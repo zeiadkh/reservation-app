@@ -34,7 +34,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decrotaors/roles.decorator.js';
 import { UserRole } from '../users/schemas/user.shema.js';
-
+import { Idempotent } from '../idempotency/idempotency.decorator.js';
 @ApiTags('Resources')
 @ApiBearerAuth()
 @Controller('resources')
@@ -43,6 +43,7 @@ export class ResourcesController {
   constructor(private readonly resourcesService: ResourcesService) {}
 
   @Post()
+  @Idempotent()
   @Roles(UserRole.ADMIN)
   @ApiOperation({ summary: '(Admin only)' })
   @ApiCreatedResponse({ description: 'Resource created successfully.' })

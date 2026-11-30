@@ -11,6 +11,7 @@ import { ResourcesModule } from './modules/resources/resources.module.js';
 import { ReservationModule } from './modules/reservations/reservation.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { ScheduleModule } from '@nestjs/schedule';
+import { IdempotencyModule } from './modules/idempotency/idempotency.module.js';
 
 @Module({
   imports: [
@@ -28,7 +29,8 @@ import { ScheduleModule } from '@nestjs/schedule';
     SessionsModule,
     ResourcesModule,
     ReservationModule,
-    AuthModule
+    AuthModule,
+    IdempotencyModule
   ],
   // controllers: [AppController],
   providers: [AppService],
